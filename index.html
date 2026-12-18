@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Gametova Lite — Free Browser Games &amp; Field Guides</title>
+<meta name="description" content="A compact showcase of every Gametova original HTML5 game and tested strategy guide. Click any card to open the full game or article on gametova.com." />
+<meta name="theme-color" content="#111315" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23111315'/%3E%3Crect x='10' y='10' width='44' height='44' rx='8' fill='%23C8F135'/%3E%3Cpath d='M22 26H30V38H22V26Z' fill='%23111315'/%3E%3Cpath d='M18 30H34V34H18V30Z' fill='%23111315'/%3E%3Ccircle cx='43' cy='28' r='4' fill='%23FF4D2E'/%3E%3Ccircle cx='38' cy='37' r='4' fill='%23111315'/%3E%3C/svg%3E" />
+
+<!-- Fonts load non-blocking; the page is fully readable with system fallbacks first -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@700;800&display=swap" /></noscript>
+
+<style>
+/* ============================================================
+   Gametova Lite — design tokens mirrored from web/src/app/globals.css
+   Warm paper canvas × carbon arcade × electric volt-lime
+   ============================================================ */
+:root{
+  --paper:#F6F4EE;
+  --surface:#FFFDF8;
+  --arcade:#111315;
+  --arcade-bar:#181B1F;
+  --ink:#111315;
+  --ink-body:#22262A;
+  --ink-2:#4A5056;
+  --ink-muted:#6C737A;
+  --line-subtle:#D4D1C7;
+  --volt:#C8F135;
+  --volt-hover:#B8E31D;
+  --vermilion:#FF4D2E;
+  --teal:#0F3D3E;
+  --mint:#E6F4EE;
+  --on-dark:#F6F4EE;
+  --on-dark-muted:#B8BEC4;
+  --c-arcade:#FF4D2E;
+  --c-puzzle:#0F766E;
+  --c-clicker:#D97706;
+  --c-strategy:#1D4ED8;
+  --font-display:"Bricolage Grotesque","Plus Jakarta Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --font-body:"Plus Jakarta Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --header-h:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 18px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:16px;line-height:1.65;color:var(--ink-body);
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(17,19,21,.085) 1px,transparent 1px);
+  background-size:22px 22px;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:inherit}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.025em;margin:0}
+::selection{background:var(--volt);color:var(--ink)}
+:focus-visible{outline:3px solid var(--c-strategy);outline-offset:2px;border-radius:4px}
+
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+@media(min-width:768px){.wrap{width:min(1200px,100% - 48px)}}
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none}
+.scroll-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--volt) 0%,var(--volt-hover) 55%,var(--vermilion) 100%);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--font-body);font-weight:800;font-size:14.5px;line-height:1.2;
+  padding:13px 22px;border-radius:12px;border:2px solid var(--ink);
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:transform 140ms cubic-bezier(.22,1,.36,1),box-shadow 140ms ease,background-color 140ms ease;
+}
+.btn svg{flex:none}
+.btn-primary{background:var(--volt);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn-primary:hover{background:var(--volt-hover);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn-primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-light{background:transparent;color:var(--on-dark);border-color:var(--on-dark);box-shadow:3px 3px 0 rgba(200,241,53,.85)}
+.btn-light:hover{background:rgba(246,244,238,.08);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--volt)}
+.btn-light:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--volt)}
+.btn-ink{background:var(--arcade);color:var(--volt);border-color:var(--ink);box-shadow:4px 4px 0 rgba(17,19,21,.28)}
+.btn-ink:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(17,19,21,.35)}
+.btn-ink:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(17,19,21,.35)}
+.btn-paper{background:var(--surface);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn-paper:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn-sm{padding:9px 15px;font-size:13.5px;border-radius:10px}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:fixed;inset:0 0 auto 0;z-index:50;height:var(--header-h);
+  background:rgba(246,244,238,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--ink);
+  transition:box-shadow .2s ease;
+}
+.site-header.is-scrolled{box-shadow:0 4px 0 rgba(17,19,21,.10)}
+.header-inner{display:flex;align-items:center;gap:18px;height:100%;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px;flex:none}
+.brand-name{font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.03em;line-height:1}
+.brand-name em{font-style:normal;color:var(--c-puzzle)}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:10px}
+.nav-links a{
+  font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;
+  padding:8px 14px;border-radius:8px;border:2px solid transparent;
+  transition:background .14s,border-color .14s,box-shadow .14s,transform .14s;
+}
+.nav-links a:hover{background:var(--surface);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink);transform:translate(-1px,-1px)}
+.nav-links a.is-active{background:var(--volt);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lang-link{
+  font-family:var(--font-mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--ink-2);text-decoration:none;padding:6px 8px;border-radius:6px;
+}
+.lang-link:hover{color:var(--ink);background:rgba(17,19,21,.06)}
+.header-actions .btn .short{display:none}
+@media(max-width:900px){.nav-links,.lang-link{display:none}}
+@media(max-width:420px){.header-actions .btn .full{display:none}.header-actions .btn .short{display:inline}.header-actions .btn{padding:9px 13px}}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;display:flex;align-items:center;
+  min-height:100vh;min-height:100svh;padding:calc(var(--header-h) + 52px) 0 64px;
+  background:var(--arcade);color:var(--on-dark);overflow:hidden;
+}
+.hero-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(200,241,53,.13) 1.2px,transparent 1.3px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 95% 85% at 50% 18%,#000 25%,transparent 78%);
+  mask-image:radial-gradient(ellipse 95% 85% at 50% 18%,#000 25%,transparent 78%);
+}
+.hero-floor{
+  position:absolute;left:-60%;right:-60%;bottom:-4%;height:48%;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(200,241,53,.32) 2px,transparent 2px),
+    linear-gradient(90deg,rgba(200,241,53,.28) 2px,transparent 2px);
+  background-size:48px 48px;
+  transform:perspective(560px) rotateX(63deg);transform-origin:bottom center;
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.95) 0%,transparent 82%);
+  mask-image:linear-gradient(to top,rgba(0,0,0,.95) 0%,transparent 82%);
+  animation:floorMove 1.5s linear infinite;
+}
+@keyframes floorMove{from{background-position:0 0,0 0}to{background-position:0 48px,0 0}}
+.hero-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 0%,transparent 42%,rgba(0,0,0,.5) 100%)}
+.pix{position:absolute;pointer-events:none;border:2px solid var(--ink);z-index:1}
+.pix-1{width:26px;height:26px;left:5%;top:21%;background:var(--volt);border-radius:5px;box-shadow:4px 4px 0 rgba(0,0,0,.5);animation:floaty 7s ease-in-out infinite alternate}
+.pix-2{width:17px;height:17px;right:7%;top:17%;background:var(--vermilion);border-radius:4px;box-shadow:3px 3px 0 rgba(0,0,0,.5);animation:floaty 5.5s ease-in-out  .6s infinite alternate}
+.pix-3{width:13px;height:13px;left:11%;bottom:17%;background:var(--on-dark);border-radius:3px;animation:floaty 8s ease-in-out 1.1s infinite alternate}
+.pix-4{width:34px;height:34px;right:15%;bottom:27%;background:transparent;border:3px solid rgba(246,244,238,.4);border-radius:8px;animation:floaty 9s ease-in-out .3s infinite alternate}
+.pix-5{width:12px;height:12px;left:46%;top:12%;background:var(--volt);border-radius:3px;opacity:.7;animation:floaty 6.5s ease-in-out 1.4s infinite alternate}
+@keyframes floaty{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-22px) rotate(9deg)}}
+@media(max-width:760px){.pix-3,.pix-4,.pix-5{display:none}.pix-1{left:6%;top:15%;width:20px;height:20px}.pix-2{right:8%;top:13%}}
+
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.06fr .94fr;gap:54px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--volt);background:rgba(200,241,53,.08);border:1.5px solid rgba(200,241,53,.38);
+  padding:7px 15px;border-radius:999px;
+}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--volt);animation:blink 1.7s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{
+  color:var(--on-dark);font-size:clamp(2.55rem,6.2vw,4.85rem);font-weight:800;
+  line-height:1.03;letter-spacing:-.03em;margin:22px 0 18px;text-wrap:balance;
+}
+.hl{
+  display:inline-block;max-width:100%;color:var(--ink);background:var(--volt);
+  padding:0 .16em .08em;border-radius:7px;transform:rotate(-1.1deg);
+  box-shadow:7px 7px 0 rgba(255,77,46,.6);
+}
+.hero-lead{font-size:clamp(1rem,1.5vw,1.13rem);line-height:1.65;color:var(--on-dark-muted);max-width:52ch;margin:0 0 30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-trust{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px 20px;
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-muted)}
+.hero-trust span{display:inline-flex;align-items:center;gap:8px}
+.hero-trust svg{color:var(--volt);flex:none}
+.hero-stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(18px,3.2vw,44px);margin-top:38px;padding-top:24px;border-top:1px dashed rgba(246,244,238,.22)}
+.stat .num{font-family:var(--font-display);font-size:clamp(1.55rem,2.6vw,2.05rem);font-weight:800;color:var(--volt);line-height:1;letter-spacing:-.02em}
+.stat .lbl{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--on-dark-muted);margin-top:8px}
+@media(max-width:560px){
+  .hero{padding-top:calc(var(--header-h) + 30px);padding-bottom:56px}
+  .hero h1{font-size:clamp(2.2rem,9vw,2.7rem)}
+  .hero-lead{margin-bottom:24px}
+  .hero-cta{width:100%;flex-direction:column;align-items:stretch;gap:12px}
+  .hero-cta .btn{width:100%}
+  .hero-trust{width:100%;margin-top:22px;gap:9px 16px}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:12px;width:100%;margin-top:28px;padding-top:0;border-top:0}
+  .stat{background:rgba(246,244,238,.05);border:1px solid rgba(246,244,238,.12);border-radius:14px;padding:13px 15px}
+  .stat .num{font-size:1.5rem}
+  .stat .lbl{margin-top:6px}
+  .cartridge-back{display:none}
+  .float-badge{left:50%;transform:translateX(-50%);bottom:-20px;animation:none;white-space:nowrap}
+  .hero-visual{padding:20px 6px 32px;margin:14px 0 8px}
+  .cards-grid{gap:16px}
+  .gbody{padding:14px 15px 16px}
+  .pbody{padding:15px 16px 17px}
+  .load-more-row{margin-top:30px}
+  .load-more-row .btn{width:100%;max-width:420px}
+  .section-head{gap:18px;margin-bottom:24px}
+  .head-link{width:100%;justify-content:center;padding:13px 16px}
+  .cta-actions{flex-direction:column;align-items:stretch;gap:12px;max-width:420px;margin-inline:auto}
+  .cta-actions .btn{width:100%}
+  .f-langs a{padding:8px 12px}
+  .f-col ul{gap:2px}
+  .f-col a{display:inline-block;padding:7px 0}
+}
+@media(max-width:380px){
+  .hero-trust{font-size:10px;letter-spacing:.07em}
+  .float-badge{font-size:9.5px;padding:9px 12px 9px 9px}
+}
+
+/* Hero visual — layered game cartridges */
+.hero-visual{position:relative;height:clamp(430px,50vw,560px);display:grid;place-items:center}
+.cartridge{
+  position:relative;width:min(100%,440px);margin-inline:auto;
+  background:#000;border:2px solid var(--ink);border-radius:18px;overflow:hidden;
+  box-shadow:11px 11px 0 var(--volt);transform:rotate(-2deg);z-index:2;
+  animation:floatCard 6.5s ease-in-out infinite;
+}
+.cartridge img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cartridge-bar{display:flex;align-items:center;gap:11px;background:var(--arcade-bar);border-top:2px solid #000;padding:11px 15px}
+.win-dots{display:inline-flex;gap:5px}
+.win-dots i{width:9px;height:9px;border-radius:3px;display:block}
+.win-dots i:nth-child(1){background:var(--vermilion)}
+.win-dots i:nth-child(2){background:var(--c-clicker)}
+.win-dots i:nth-child(3){background:var(--volt)}
+.cartridge-name{font-family:var(--font-mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--on-dark)}
+.cartridge-live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--volt)}
+.cartridge-live i{width:7px;height:7px;border-radius:50%;background:var(--volt);animation:blink 1.4s infinite}
+@keyframes floatCard{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-1.3deg) translateY(-12px)}}
+.cartridge-back{
+  position:absolute;width:min(66%,300px);right:-4%;top:-5%;z-index:1;
+  border:2px solid var(--ink);border-radius:14px;overflow:hidden;
+  box-shadow:9px 9px 0 var(--vermilion);transform:rotate(6deg);
+  animation:floatCardBack 7.5s ease-in-out infinite;
+}
+.cartridge-back img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@keyframes floatCardBack{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(5.2deg) translateY(10px)}}
+.float-badge{
+  position:absolute;left:-3%;bottom:5%;z-index:3;display:flex;align-items:center;gap:11px;
+  background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:13px;
+  box-shadow:5px 5px 0 var(--ink);padding:10px 15px 10px 10px;
+  font-family:var(--font-mono);font-size:10.5px;font-weight:800;letter-spacing:.07em;line-height:1.35;
+  animation:floatBadge 5.2s ease-in-out infinite;
+}
+.float-badge .pb-ico{width:30px;height:30px;border-radius:9px;background:var(--volt);border:2px solid var(--ink);display:grid;place-items:center;flex:none}
+.float-badge small{display:block;font-size:9px;color:var(--ink-muted);letter-spacing:.12em}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:960px){
+  .hero-grid{display:flex;flex-direction:column;gap:0}
+  .hero-copy{display:contents}
+  .hero-copy .eyebrow{order:1}
+  .hero-copy h1{order:2}
+  .hero-copy .hero-lead{order:3}
+  .hero-copy .hero-cta{order:4}
+  .hero-visual{order:5;height:auto;padding:24px 6px 10px;margin:18px 0 14px}
+  .hero-copy .hero-trust{order:6}
+  .hero-copy .hero-stats{order:7}
+  .cartridge{width:min(92%,430px)}
+  .cartridge-back{right:2%;top:6px;width:48%}
+  .float-badge{left:2%;bottom:-3%}
+}
+/* Short laptop viewports: keep the hero composition above the fold */
+@media(min-width:961px) and (max-height:900px){
+  .hero{padding-top:calc(var(--header-h) + 34px);padding-bottom:42px}
+  .hero h1{font-size:clamp(2.5rem,4.2vw,3.5rem);margin:16px 0 14px}
+  .hero-lead{margin-bottom:24px}
+  .hero-stats{margin-top:28px;padding-top:20px}
+}
+@media(min-width:961px) and (max-height:760px){
+  .hero-stats{display:none}
+  .hero-visual{height:430px}
+}
+/* ---------- Marquee ---------- */
+.marquee{position:relative;z-index:3;background:var(--volt);border-bottom:2px solid var(--ink);overflow:hidden}
+.marquee-track{display:inline-flex;width:max-content;animation:marquee 32s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.mq-group{display:inline-flex;align-items:center}
+.mq-item{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  font-family:var(--font-mono);font-size:12.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);
+  padding:13px 0;
+}
+.mq-item::after{content:"";width:9px;height:9px;background:var(--ink);transform:rotate(45deg);margin:0 24px;flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+.section{padding:clamp(58px,8vw,94px) 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:30px;flex-wrap:wrap}
+.sec-index{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--c-puzzle)}
+.sec-index::before{content:"";width:30px;height:2px;background:currentColor;display:inline-block}
+.sec-title{font-size:clamp(1.95rem,4.2vw,2.95rem);line-height:1.08;margin:13px 0 11px}
+.sec-sub{color:var(--ink-2);font-size:15.5px;line-height:1.65;max-width:62ch;margin:0}
+.head-link{
+  display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--teal);
+  text-decoration:none;padding:10px 16px;border:2px solid var(--ink);border-radius:11px;background:var(--surface);
+  box-shadow:3px 3px 0 var(--ink);transition:140ms;white-space:nowrap;
+}
+.head-link:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.head-link .arr{transition:transform .16s}
+.head-link:hover .arr{transform:translate(3px,-3px)}
+.guides .head-link{background:var(--volt);color:var(--ink)}
+
+/* ---------- Filter chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  font-size:13px;font-weight:800;color:var(--ink);
+  padding:9px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--surface);
+  box-shadow:2px 2px 0 var(--ink);transition:transform 140ms,box-shadow 140ms,background-color 140ms,color 140ms;
+}
+.chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.chip .n{font-family:var(--font-mono);font-size:10px;font-weight:800;background:#ECE9DF;border-radius:999px;padding:2px 7px;line-height:1.5}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--volt)}
+.chip[aria-pressed="true"] .n{background:var(--volt);color:var(--ink)}
+.guides .chip{background:var(--arcade-bar);color:var(--on-dark);border-color:#000;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.guides .chip .n{background:#2A2F35;color:var(--on-dark-muted)}
+.guides .chip:hover{box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.guides .chip[aria-pressed="true"]{background:var(--volt);border-color:var(--volt);color:var(--ink)}
+.guides .chip[aria-pressed="true"] .n{background:var(--ink);color:var(--volt)}
+@media(pointer:coarse){.chip{min-height:40px;padding:10px 16px}}
+
+/* ---------- Game cards (dark cartridges) ---------- */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,292px),1fr));gap:22px}
+.gcard{
+  position:relative;display:flex;flex-direction:column;height:100%;
+  background:var(--arcade);color:var(--on-dark);
+  border:2px solid var(--ink);border-radius:16px;overflow:hidden;
+  box-shadow:4px 4px 0 var(--ink);text-decoration:none;
+  transition:transform 160ms cubic-bezier(.22,1,.36,1),box-shadow 160ms cubic-bezier(.22,1,.36,1);
+}
+.gcard:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.gcard:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.gmedia{position:relative;aspect-ratio:16/9;overflow:hidden;background-color:#1B1E22;background-image:radial-gradient(rgba(246,244,238,.07) 1.1px,transparent 1.2px);background-size:15px 15px;border-bottom:2px solid var(--ink)}
+.gmedia img{width:100%;height:100%;object-fit:cover;transition:transform 340ms cubic-bezier(.22,1,.36,1)}
+.gcard:hover .gmedia img{transform:scale(1.06)}
+.gmedia::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,19,21,.55),transparent 46%);pointer-events:none}
+.badge-original{
+  position:absolute;top:10px;left:10px;z-index:2;
+  background:var(--volt);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;
+  font-family:var(--font-mono);font-size:9.5px;font-weight:800;letter-spacing:.12em;padding:4px 8px;
+  box-shadow:2px 2px 0 rgba(0,0,0,.45);
+}
+.gplay{
+  position:absolute;right:12px;bottom:12px;z-index:2;width:40px;height:40px;border-radius:12px;
+  background:var(--volt);border:2px solid var(--ink);display:grid;place-items:center;
+  box-shadow:3px 3px 0 rgba(0,0,0,.55);opacity:0;transform:translateY(7px);
+  transition:opacity .18s ease,transform .18s cubic-bezier(.22,1,.36,1);
+}
+.gplay svg{margin-left:2px}
+.gcard:hover .gplay,.gcard:focus-visible .gplay{opacity:1;transform:translateY(0)}
+@media(hover:none){.gplay{opacity:1;transform:none;width:34px;height:34px;right:10px;bottom:10px}}
+.gbody{padding:15px 16px 17px;display:flex;flex-direction:column;gap:9px;flex:1}
+.gmeta{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--on-dark-muted)}
+.gmeta .cdot{width:8px;height:8px;border-radius:50%;flex:none}
+.gmeta .gsession{margin-left:auto;color:var(--volt);letter-spacing:.06em}
+.gbody h3{color:var(--on-dark);font-size:19px;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.gbody p{margin:0;font-size:13.5px;line-height:1.55;color:var(--on-dark-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gcta{margin-top:auto;padding-top:7px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--volt)}
+.gcta .arr{transition:transform .16s ease}
+.gcard:hover .gcta .arr{transform:translateX(4px)}
+
+/* ---------- Guides section (dark editorial stage) ---------- */
+.guides{position:relative;background:var(--arcade);color:var(--on-dark);overflow:hidden}
+.guides::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(246,244,238,.07) 1px,transparent 1px);background-size:22px 22px;
+}
+.guides .wrap{position:relative;z-index:1}
+.guides .sec-title{color:var(--on-dark)}
+.guides .sec-index{color:var(--volt)}
+.guides .sec-sub{color:var(--on-dark-muted)}
+.pcard{
+  display:flex;flex-direction:column;height:100%;
+  background:var(--surface);color:var(--ink);
+  border:2px solid var(--ink);border-radius:16px;overflow:hidden;
+  box-shadow:4px 4px 0 #000;text-decoration:none;
+  transition:transform 160ms cubic-bezier(.22,1,.36,1),box-shadow 160ms cubic-bezier(.22,1,.36,1);
+}
+.pcard:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--volt)}
+.pcard:active{transform:translate(1px,1px);box-shadow:2px 2px 0 #000}
+.pmedia{aspect-ratio:16/9;overflow:hidden;border-bottom:2px solid var(--ink);background-color:#ECE9DF;background-image:radial-gradient(rgba(17,19,21,.07) 1.1px,transparent 1.2px);background-size:15px 15px}
+.pmedia img{width:100%;height:100%;object-fit:cover;transition:transform 340ms cubic-bezier(.22,1,.36,1)}
+.pcard:hover .pmedia img{transform:scale(1.05)}
+.pbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pmeta{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.08em}
+.pill .pd{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pdate{color:var(--ink-muted);margin-left:auto;white-space:nowrap}
+.pbody h3{font-size:17.5px;line-height:1.32;letter-spacing:-.015em}
+.pbody p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcta{margin-top:auto;padding-top:5px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--teal)}
+.pcta .arr{transition:transform .16s ease}
+.pcard:hover .pcta .arr{transform:translateX(4px)}
+.load-more-row{display:flex;justify-content:center;margin-top:38px}
+.is-hidden{display:none !important}
+
+/* ---------- Final CTA ---------- */
+.cta-section{padding:clamp(58px,8vw,90px) 0}
+.cta-band{
+  position:relative;overflow:hidden;text-align:center;
+  background:var(--volt);border:2px solid var(--ink);border-radius:26px;
+  box-shadow:9px 9px 0 var(--ink);
+  padding:clamp(40px,6.5vw,76px) clamp(22px,5vw,64px);
+}
+.cta-band .deco{position:absolute;border:2px solid var(--ink);border-radius:7px;pointer-events:none}
+.cta-band .d1{width:30px;height:30px;background:var(--vermilion);left:5%;top:16%;transform:rotate(14deg);box-shadow:4px 4px 0 rgba(17,19,21,.85)}
+.cta-band .d2{width:20px;height:20px;background:var(--surface);right:7%;top:22%;transform:rotate(-12deg)}
+.cta-band .d3{width:16px;height:16px;background:var(--arcade);left:10%;bottom:18%;border-radius:50%}
+.cta-band .d4{width:40px;height:40px;background:transparent;right:11%;bottom:14%;border-width:3px;transform:rotate(10deg)}
+@media(max-width:640px){.cta-band .deco{display:none}}
+.cta-band h2{font-size:clamp(2rem,5.2vw,3.7rem);line-height:1.04;letter-spacing:-.03em;max-width:16ch;margin:0 auto 16px}
+.cta-band p{font-size:clamp(15px,1.8vw,17px);color:var(--ink-body);max-width:54ch;margin:0 auto 32px}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-note{margin-top:24px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(17,19,21,.62)}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--arcade);color:var(--on-dark);border-top:2px solid var(--ink);padding:58px 0 26px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px}
+.f-logo{display:inline-flex;align-items:center;gap:11px;color:var(--on-dark);text-decoration:none;font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:-.02em}
+.f-logo svg{width:32px;height:32px}
+.f-brand p{color:var(--on-dark-muted);font-size:14px;line-height:1.65;max-width:40ch;margin:15px 0 18px}
+.f-langs{display:flex;flex-wrap:wrap;gap:7px}
+.f-langs a{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.05em;
+  color:var(--on-dark-muted);text-decoration:none;padding:5px 10px;border-radius:7px;
+  border:1.5px solid rgba(246,244,238,.22);transition:140ms;
+}
+.f-langs a:hover{color:var(--ink);background:var(--volt);border-color:var(--volt)}
+.f-col h4{font-family:var(--font-mono);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--volt);margin:0 0 15px}
+.f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.f-col a{color:var(--on-dark-muted);text-decoration:none;font-size:14px;transition:color .14s}
+.f-col a:hover{color:var(--volt)}
+.footer-bottom{
+  margin-top:44px;padding-top:21px;border-top:1px solid rgba(246,244,238,.14);
+  display:flex;justify-content:space-between;align-items:center;gap:12px 22px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--on-dark-muted);
+}
+.footer-bottom a{color:var(--on-dark-muted);text-decoration:none}
+.footer-bottom a:hover{color:var(--volt)}
+.footer-bottom .fb-links{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr;gap:30px}.footer-bottom{flex-direction:column;align-items:flex-start}}
+
+/* ---------- Scroll reveal ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Gametova Lite — back to top">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="56" rx="12" fill="#111315" stroke="#111315" stroke-width="4"/>
+        <rect x="10" y="10" width="44" height="44" rx="8" fill="#C8F135"/>
+        <path d="M22 26H30V38H22V26Z" fill="#111315"/>
+        <path d="M18 30H34V34H18V30Z" fill="#111315"/>
+        <circle cx="43" cy="28" r="4" fill="#FF4D2E"/>
+        <circle cx="38" cy="37" r="4" fill="#111315"/>
+      </svg>
+      <span class="brand-name">GAMETOVA<em>.</em></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#games">Games</a>
+      <a href="#guides">Guides</a>
+      <a href="https://gametova.com/games" target="_blank" rel="noopener">All on main site ↗</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang-link" href="https://gametova.com/zh" target="_blank" rel="noopener">中文站</a>
+      <a class="btn btn-primary btn-sm" href="#games">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v1a3.5 3.5 0 0 1-6.3 2.1L14.5 15h-5l-1.2 1.1A3.5 3.5 0 0 1 2 14v-1a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 11.5v2M6.5 12.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="full">Play Now</span><span class="short">Play</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero">
+    <div class="hero-dots" aria-hidden="true"></div>
+    <div class="hero-floor" aria-hidden="true"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <span class="pix pix-1" aria-hidden="true"></span>
+    <span class="pix pix-2" aria-hidden="true"></span>
+    <span class="pix pix-3" aria-hidden="true"></span>
+    <span class="pix pix-4" aria-hidden="true"></span>
+    <span class="pix pix-5" aria-hidden="true"></span>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Free HTML5 arcade · No download</span>
+        <h1>Tiny browser games,<br /><span class="hl">big arcade energy.</span></h1>
+        <p class="hero-lead">
+          Every original Gametova H5 game and play-tested strategy guide in one fast showcase.
+          Pick a card to open the full experience on gametova.com — no downloads, no sign-up.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#games">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v1a3.5 3.5 0 0 1-6.3 2.1L14.5 15h-5l-1.2 1.1A3.5 3.5 0 0 1 2 14v-1a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 11.5v2M6.5 12.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Browse 13 games
+          </a>
+          <a class="btn btn-light" href="#guides">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 18.5v2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Read the guides
+          </a>
+        </div>
+        <div class="hero-trust">
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Click-to-play in seconds</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Desktop &amp; mobile</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Six languages</span>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="stat"><div class="num" data-count="games">13</div><div class="lbl">Original games</div></div>
+          <div class="stat"><div class="num" data-count="posts">23</div><div class="lbl">Field guides</div></div>
+          <div class="stat"><div class="num">6</div><div class="lbl">Languages</div></div>
+          <div class="stat"><div class="num">0</div><div class="lbl">Downloads</div></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="false">
+        <div class="cartridge-back">
+          <img src="https://gametova.com/images/cover-clue-grid.svg" alt="" loading="lazy" decoding="async" width="300" height="169" />
+        </div>
+        <div class="cartridge">
+          <img src="https://gametova.com/images/cover-pulse-stack.webp" alt="Pulse Stack cover art — one-button timing arcade game" fetchpriority="high" decoding="async" width="440" height="248" />
+          <div class="cartridge-bar">
+            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cartridge-name">PULSE-STACK.H5</span>
+            <span class="cartridge-live"><i></i>READY</span>
+          </div>
+        </div>
+        <div class="float-badge">
+          <span class="pb-ico">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#111315" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+          </span>
+          <span>FREE IN BROWSER<small>NO INSTALL · SANDBOXED</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= MARQUEE ======================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ======================= GAMES ======================= -->
+  <section class="section" id="games">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="sec-index">01 / Playable arcade</span>
+          <h2 class="sec-title">Original H5 games</h2>
+          <p class="sec-sub">Thirteen compact originals across reflex arcade, logic puzzle, incremental clicker and strategy roguelike. Every card opens its full game page on gametova.com.</p>
+        </div>
+        <a class="head-link" href="https://gametova.com/games" target="_blank" rel="noopener">
+          View all games
+          <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="chips" id="gameChips" role="group" aria-label="Filter games by category"></div>
+      <div class="cards-grid" id="gamesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================= GUIDES ======================= -->
+  <section class="section guides" id="guides">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="sec-index">02 / Editorial field notes</span>
+          <h2 class="sec-title">Tested strategy guides</h2>
+          <p class="sec-sub">Real playtest notes, comparison round-ups and mechanic breakdowns — each card links to the complete guide with tables, walkthroughs and FAQs on gametova.com.</p>
+        </div>
+        <a class="head-link" href="https://gametova.com/blog" target="_blank" rel="noopener">
+          All guides
+          <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="chips" id="postChips" role="group" aria-label="Filter guides by category"></div>
+      <div class="cards-grid" id="postsGrid"></div>
+
+      <div class="load-more-row">
+        <button class="btn btn-primary" id="loadMorePosts" type="button" aria-expanded="false">
+          Show all <span id="postsRemaining">23</span> guides
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FINAL CTA ======================= -->
+  <section class="cta-section">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <span class="deco d1" aria-hidden="true"></span>
+        <span class="deco d2" aria-hidden="true"></span>
+        <span class="deco d3" aria-hidden="true"></span>
+        <span class="deco d4" aria-hidden="true"></span>
+        <h2>The full arcade lives at gametova.com</h2>
+        <p>This lightweight showcase only scratches the surface. Open the main site for playable builds, daily and unlimited modes, full guides in six languages and new releases every week.</p>
+        <div class="cta-actions">
+          <a class="btn btn-ink" href="https://gametova.com" target="_blank" rel="noopener">
+            Enter gametova.com
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-paper" href="#games">Pick a game first</a>
+        </div>
+        <div class="cta-note">No sign-up · Works in Chrome / Safari / Firefox / Edge · EN · ZH · DE · RU · ES · PT</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <a class="f-logo" href="#top" aria-label="Gametova back to top">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="56" height="56" rx="12" fill="#C8F135"/>
+            <path d="M22 26H30V38H22V26Z" fill="#111315"/>
+            <path d="M18 30H34V34H18V30Z" fill="#111315"/>
+            <circle cx="43" cy="28" r="4" fill="#FF4D2E"/>
+            <circle cx="38" cy="37" r="4" fill="#111315"/>
+          </svg>
+          GAMETOVA
+        </a>
+        <p>Original lightweight HTML5 games plus honest, play-tested strategy guides. Warm-paper reading room meets carbon-black arcade stage.</p>
+        <div class="f-langs" aria-label="Open Gametova in another language">
+          <a href="https://gametova.com/" target="_blank" rel="noopener">EN</a>
+          <a href="https://gametova.com/zh" target="_blank" rel="noopener">中文</a>
+          <a href="https://gametova.com/de" target="_blank" rel="noopener">DE</a>
+          <a href="https://gametova.com/ru" target="_blank" rel="noopener">RU</a>
+          <a href="https://gametova.com/es" target="_blank" rel="noopener">ES</a>
+          <a href="https://gametova.com/pt" target="_blank" rel="noopener">PT</a>
+        </div>
+      </div>
+
+      <div class="f-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="https://gametova.com/games" target="_blank" rel="noopener">All games</a></li>
+          <li><a href="https://gametova.com/blog" target="_blank" rel="noopener">All guides</a></li>
+          <li><a href="#games">Game showcase</a></li>
+          <li><a href="#guides">Guide showcase</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="https://gametova.com/category/arcade" target="_blank" rel="noopener">Arcade &amp; Reflex</a></li>
+          <li><a href="https://gametova.com/category/puzzle" target="_blank" rel="noopener">Puzzle &amp; Merge</a></li>
+          <li><a href="https://gametova.com/category/clicker" target="_blank" rel="noopener">Clicker &amp; Idle</a></li>
+          <li><a href="https://gametova.com/category/strategy" target="_blank" rel="noopener">Strategy &amp; Roguelike</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="https://gametova.com/about" target="_blank" rel="noopener">About</a></li>
+          <li><a href="https://gametova.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></li>
+          <li><a href="https://gametova.com/terms" target="_blank" rel="noopener">Terms</a></li>
+          <li><a href="https://gametova.com/contact" target="_blank" rel="noopener">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Gametova. All games, guides &amp; artwork are served from <a href="https://gametova.com" target="_blank" rel="noopener">gametova.com</a>.</span>
+      <span class="fb-links">
+        <a href="https://gametova.com/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
+        <a href="https://gametova.com/robots.txt" target="_blank" rel="noopener">Robots</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <div style="position:fixed;inset:auto 0 0 0;z-index:99;background:#C8F135;color:#111315;padding:12px 16px;text-align:center;font:700 14px var(--font-body)">
+    This showcase needs JavaScript to render the card grid. Browse the full site at <a href="https://gametova.com/games" style="text-decoration:underline">gametova.com/games</a>.
+  </div>
+</noscript>
+
+<script>
+/* ============================================================
+   Data snapshot — titles, taglines and excerpts mirrored from
+   web/content games and blog locale files (2026-12-18)
+   ============================================================ */
+(function () {
+  'use strict';
+  var ORIGIN = 'https://gametova.com';
+
+  var CATS = {
+    arcade:   { label: 'Arcade & Reflex',     color: '#FF4D2E', soft: '#FDE7E1' },
+    puzzle:   { label: 'Puzzle & Merge',      color: '#0F766E', soft: '#E1F0EE' },
+    clicker:  { label: 'Clicker & Idle',      color: '#D97706', soft: '#FAEED8' },
+    strategy: { label: 'Strategy & Roguelike',color: '#1D4ED8', soft: '#E2E9FB' }
+  };
+  var CAT_ORDER = ['all','arcade','puzzle','clicker','strategy'];
+
+  var GAMES = [
+    { slug:'pulse-stack',   cat:'arcade',   title:'Pulse Stack',   tagline:'One-button precision tower stacking with combo slab expansion.', cover:'/images/cover-pulse-stack.webp', session:'2–5 min' },
+    { slug:'clue-grid',      cat:'puzzle',   title:'Clue Grid',      tagline:'No-guess suspect deduction grid with Daily and Unlimited 3×4, 4×4, and 4×5 boards.', cover:'/images/cover-clue-grid.svg', session:'3–8 min' },
+    { slug:'pip-grid',       cat:'puzzle',   title:'Pip Grid',       tagline:'Daily & unlimited domino region logic puzzle with 3 grid sizes.', cover:'/images/cover-pip-grid.webp', session:'3–8 min' },
+    { slug:'cryptic-bit',    cat:'puzzle',   title:'Cryptic Bit',    tagline:'Unlimited cryptic clue practice with 120 verified clues and color-coded hints.', cover:'/images/cover-cryptic-bit.svg', session:'1–5 min' },
+    { slug:'grid-fuse',      cat:'puzzle',   title:'Grid Fuse',      tagline:'High-stakes 5×5 roguelike number merger with Boss Sectors, Bombs & Overclock Chips.', cover:'/images/cover-grid-fuse.webp', session:'3–6 min' },
+    { slug:'ricochet-pit',   cat:'arcade',   title:'Ricochet Pit',   tagline:'Browser roguelite brick-breaker with 15 orb fusions, Catch Overdrive, and a shared Daily Pit.', cover:'/images/cover-ricochet-pit.svg', session:'5–8 min' },
+    { slug:'pack-clash',     cat:'strategy', title:'Pack Clash',     tagline:'Expanding 6×5 backpack auto-battler with drag-merge, mythic forging & Endless mode.', cover:'/images/cover-pack-clash.webp', session:'5–10 min' },
+    { slug:'debt-reel',      cat:'strategy', title:'Debt Reel',      tagline:'5×3 slot-quota roguelike with 18 charms, Warden AI, and shared Daily Cell seeds.', cover:'/images/cover-debt-reel.svg', session:'5–8 min' },
+    { slug:'deep-cut',       cat:'puzzle',   title:'Deep Cut',       tagline:'Reverse rarity trivia with 30s free retries, 1,500+ answers, and Too Clever crowd traps.', cover:'/images/cover-deep-cut.webp', session:'2–4 min' },
+    { slug:'bolt-stack',     cat:'puzzle',   title:'Bolt Stack',     tagline:'Tactile hex-nut color sorting across 100+ clean progressive levels.', cover:'/images/cover-bolt-stack.webp', session:'2–5 min' },
+    { slug:'shard-buster',   cat:'clicker',  title:'Shard Buster',   tagline:'Active mouse-sweep incremental with a 12-node skill tree and true boss ending.', cover:'/images/cover-shard-buster.webp', session:'10–15 min' },
+    { slug:'zip-path',       cat:'puzzle',   title:'Zip Path',       tagline:'One-stroke numbered path puzzle with Daily Trio boards, walls, and endless runs.', cover:'/images/cover-zip-path.webp', session:'2–6 min' },
+    { slug:'draft-manor',    cat:'strategy', title:'Draft Manor',    tagline:'5×5 architectural blueprint room-drafting roguelike with 18 rooms & locked north doors.', cover:'/images/cover-draft-manor.webp', session:'4–8 min' }
+  ];
+
+  var POSTS = [
+    { slug:'2048-similar-games', cat:'puzzle', title:'2048 Similar Games: Free Browser Picks, Roguelikes & Strategy', excerpt:'Real 2048 alternatives that change the rules instead of the art: free browser picks, roguelike 2048 runs in Grid Fuse, paid staples, and a corner-strategy fix.', cover:'/images/cover-blog-2048-similar-games.svg', date:'2026-12-13' },
+    { slug:'games-like-dirt-town', cat:'strategy', title:'7 Games Like Dirt Town (Dirt Physics, Heavy Machines & a Free Demo)', excerpt:"Dirt Town's whole map is one dirt simulation. Here are 7 games sorted by what their ground actually does, an honest answer on browser versions, and a starter walkthrough with sell prices.", cover:'/images/cover-blog-games-like-dirt-town.svg', date:'2026-12-14' },
+    { slug:'games-like-ball-x-pit', cat:'arcade', title:'6 Games Like BALL x PIT (Free Browser & Steam Picks by Core Loop)', excerpt:'BALL x PIT tapes three genres together, so generic roguelite lists miss the mark. Here are 6 verified browser and Steam games sorted by the exact loop you want next.', cover:'/images/cover-blog-ball-x-pit.svg', date:'2026-12-09' },
+    { slug:'games-like-cloverpit', cat:'strategy', title:'6 Games Like CloverPit (Slot Roguelikes, Horror Odds & Free Demos)', excerpt:'Generic roguelike lists miss what makes CloverPit tick. Here are 6 verified picks split across slot quotas, claustrophobic odds, and free web demos, plus 3 debt-curve tips.', cover:'/images/cover-blog-cloverpit.svg', date:'2026-12-09' },
+    { slug:'games-like-clues-by-sam', cat:'puzzle', title:'Clues by Sam Archive Guide & 7 Games Like Clues by Sam (No Guessing)', excerpt:'Finished today’s Clues by Sam board too quickly? Here is how the official archive, weekly newsletter, and 50-puzzle packs work, plus 7 verified no-guess alternatives.', cover:'/images/cover-blog-clues-by-sam.svg', date:'2026-12-07' },
+    { slug:'games-like-minute-cryptic', cat:'puzzle', title:'5 Free Games Like Minute Cryptic (Unlimited Practice + Clue Walkthrough)', excerpt:'Official Minute Cryptic locks its archive behind a paid membership. Here are 5 verified browser games for free daily or unlimited cryptic practice, plus a 4-step decoding guide.', cover:'/images/cover-blog-minute-cryptic.svg', date:'2026-12-07' },
+    { slug:'games-like-murdle', cat:'puzzle', title:'6 Games Like Murdle (Free Browser Grids + Weekend Liar Walkthrough)', excerpt:'Official Murdle stops at one daily case. Here are 6 verified logic-grid and mystery deduction games across browser and PC, plus a truth-table method for weekend liar cases.', cover:'/images/cover-blog-murdle.svg', date:'2026-12-07' },
+    { slug:'pulse-stack-high-score-guide', cat:'arcade', title:'Pulse Stack High-Score Guide: How to Chain 15+ Perfect Drops', excerpt:'Break past 50 points in Pulse Stack using single-edge alignment, audio rhythm cues, and the 5-hit Expand and Overdrive Shield mechanics.', cover:'/images/cover-blog-pulse-stack.svg', date:'2026-12-04' },
+    { slug:'best-free-nut-sort-screw-sort-browser-games', cat:'puzzle', title:'5 Best Free Nut Sort & Screw Sort Browser Games (2 Genres Explained)', excerpt:'Viral clips bundle two different puzzle genres under Nut and Screw Sort. Here are five verified browser games across color stacking, plank unbolting, and tube sorting.', cover:'/images/cover-blog-nutsort.svg', date:'2026-12-04' },
+    { slug:'best-short-finishable-incremental-browser-games', cat:'clicker', title:'7 Best Short Incremental Browser Games With a Real Ending (15 Min to 4 Hours)', excerpt:'Skip multi-week idle tabs. Here are seven verified free browser incrementals with concrete finish lines, grouped by how much time you actually have.', cover:'/images/cover-blog-short-incrementals.svg', date:'2026-12-04' },
+    { slug:'browser-games-like-balatro', cat:'strategy', title:'4 Free Browser Games Like Balatro (Poker, Dice, Quotas & Cards)', excerpt:'LocalThunk’s Balatro has no free browser edition. These four verified web games cover poker combos, dice relics, boss score quotas, and 44-card dungeon math.', cover:'/images/cover-blog-balatro.svg', date:'2026-12-04' },
+    { slug:'domino-region-puzzle-strategy-guide', cat:'puzzle', title:'How to Solve Domino Region Puzzles Faster (5 Deduction Rules)', excerpt:'Cut your solve time on 4×4 and 5×4 domino constraint boards with a three-stage routine: opening bounds, cross-border bridging, and parity checks.', cover:'/images/cover-blog-domino-guide.svg', date:'2026-12-04' },
+    { slug:'free-browser-games-like-backpack-battles', cat:'strategy', title:'4 Free Browser Games Like Backpack Battles (Official Demo + Web Picks)', excerpt:'PlayWithFurcifer still hosts the official Backpack Battles demo in a browser, though Unity WebGL is heavy. Here is how it compares with three lighter web options.', cover:'/images/cover-blog-backpack.svg', date:'2026-12-04' },
+    { slug:'free-browser-games-like-blue-prince', cat:'strategy', title:'7 Best Free Browser Games Like Blue Prince (No Download)', excerpt:'Blue Prince has no official web port, and most lists only link to paid Steam titles. Here are 7 verified free browser games covering room drafting, mansion mysteries, and grid math.', cover:'/images/cover-blog-blue-prince.svg', date:'2026-12-04' },
+    { slug:'free-browser-games-like-nodebuster', cat:'clicker', title:'5 Free Browser Games Like Nodebuster (Active Runs & Real Endings)', excerpt:'Nodebuster is a paid Steam release with no web port. Here are 5 verified free browser incrementals tested on hands-on cursor control, upgrade punch, and real endings.', cover:'/images/cover-blog-nodebuster.svg', date:'2026-12-04' },
+    { slug:'games-like-krillion-unlimited', cat:'puzzle', title:'6 Free Browser Games Like Krillion (Unlimited Dives + Crowd-Trap Guide)', excerpt:'Official Krillion wraps up in three minutes. Compare 6 verified free browser games that reward rare answers and lateral recall, plus a guide to dodging crowd traps.', cover:'/images/cover-blog-krillion.svg', date:'2026-12-04' },
+    { slug:'games-like-linkedin-zip-unlimited', cat:'puzzle', title:'5 Free Games Like LinkedIn Zip (Unlimited One-Stroke Path Puzzles)', excerpt:'Finished LinkedIn Zip in 45 seconds and stuck behind the daily limit? Compare five login-free browser path puzzles plus three quick rules that prevent dead ends.', cover:'/images/cover-blog-zip.svg', date:'2026-12-04' },
+    { slug:'games-like-nyt-pips-unlimited', cat:'puzzle', title:'6 Free Unlimited Browser Games Like NYT Pips (+ Forced-Move Cheat Sheet)', excerpt:'NYT Pips locks out after three daily boards. Compare 6 verified free unlimited browser alternatives mapped to domino tiling and cage math, plus a forced-move cheat sheet.', cover:'/images/cover-blog-nyt-pips.svg', date:'2026-12-04' },
+    { slug:'inventory-auto-battler-synergy-guide', cat:'strategy', title:'Pack Clash Placement, Economy & Forge Guide: Mastering Synergies Across All 7 Waves', excerpt:'Stop crowding gems into dead corners. Learn how to expand a 6×5 backpack, manage 10–30G interest, forge all 8 Mythic recipes, and counter Wave 3 Thorns through Wave 7 Iron Vault Boss.', cover:'/images/cover-blog-pack-guide.svg', date:'2026-12-04' },
+    { slug:'nut-sort-puzzle-hard-level-tips', cat:'puzzle', title:'How to Beat Hard Levels in Nut Sort & Bolt Stack (4 Deadlock-Proof Rules)', excerpt:'Stop filling both empty rods on turn 2. Use these four repeatable color-sorting rules to clear 7- and 8-color Nut Sort puzzles cleanly without getting trapped.', cover:'/images/cover-blog-nutsort-tips.svg', date:'2026-12-04' },
+    { slug:'one-stroke-path-puzzle-tips', cat:'puzzle', title:'LinkedIn Zip Strategy Tips: Fix Dead Ends on One-Stroke Path Grids', excerpt:'Most LinkedIn Zip runs break on greedy 2-to-3 shortcuts that seal off a pocket. Learn degree-2 wall tunnels, checkerboard parity, and live 6x7 practice habits.', cover:'/images/cover-blog-zip-tips.svg', date:'2026-12-04' },
+    { slug:'rarity-trivia-high-score-tips', cat:'puzzle', title:'How to Score 900m+ in Krillion & Deep Cut: Beating ‘Too Clever!’ Crowd Traps', excerpt:'Obvious answers aren’t the only threat in reverse-rarity trivia. Learn how to dodge ‘Too Clever!’ crowd jams, pace your 30-second unlimited retries, and pull verified 900–1,000m picks.', cover:'/images/cover-blog-rarity-tips.svg', date:'2026-12-04' },
+    { slug:'room-drafting-roguelike-strategy-guide', cat:'strategy', title:'Room-Drafting Roguelike Strategy Guide: 18-Room Step Math, Seal Routes & North Locks', excerpt:'With 18 starting Steps, locked northern doors, and a golden Seal tile pulling you off the center line, Draft Manor punishes blind northward sprinting. Use this 18-room economy table, 5 field-tested rules, and a worked route to reach Room 25 consistently.', cover:'/images/cover-blog-draft-guide.svg', date:'2026-12-06' }
+  ];
+
+  var POST_INITIAL = 9;
+  var postsExpanded = false;
+  var postFilter = 'all';
+  var gameFilter = 'all';
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function asset(p) { return ORIGIN + p; }
+  function formatDate(iso) {
+    var d = new Date(iso + 'T00:00:00Z');
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+  function catMeta(c) { return CATS[c] || { label: c, color: '#111315', soft: '#ECE9DF' }; }
+
+  var ICON_ARROW = '<svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#111315" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>';
+
+  /* ---------- marquee ---------- */
+  (function renderMarquee() {
+    var words = GAMES.map(function (g) { return g.title; })
+      .concat(['Free in your browser', 'No download', 'Daily + Unlimited', 'Mobile ready', 'New guides every week']);
+    var group = '<span class="mq-group">' +
+      words.map(function (w) { return '<span class="mq-item">' + esc(w) + '</span>'; }).join('') +
+      '</span>';
+    document.getElementById('marqueeTrack').innerHTML = group + group;
+  })();
+
+  /* ---------- chips ---------- */
+  function renderChips(containerId, items, kind) {
+    var counts = { all: items.length };
+    items.forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
+    var html = CAT_ORDER.map(function (c) {
+      var label = c === 'all' ? 'All' : catMeta(c).label;
+      var pressed = (kind === 'game' ? gameFilter : postFilter) === c;
+      return '<button type="button" class="chip" data-filter="' + c + '" aria-pressed="' + pressed + '">' +
+        esc(label) + '<span class="n">' + (counts[c] || 0) + '</span></button>';
+    }).join('');
+    var el = document.getElementById(containerId);
+    el.innerHTML = html;
+    el.addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (!btn) return;
+      var f = btn.getAttribute('data-filter');
+      if (kind === 'game') {
+        gameFilter = f;
+        el.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        applyGameFilter();
+      } else {
+        postFilter = f;
+        el.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        applyPostVisibility();
+      }
+    });
+  }
+
+  /* ---------- game cards ---------- */
+  function gameCard(g, i) {
+    var c = catMeta(g.cat);
+    return '<a class="gcard reveal" data-cat="' + g.cat + '" href="' + ORIGIN + '/game/' + encodeURIComponent(g.slug) +
+      '" target="_blank" rel="noopener" style="transition-delay:' + Math.min(i % 8, 7) * 55 + 'ms">' +
+      '<div class="gmedia">' +
+        '<span class="badge-original">ORIGINAL</span>' +
+        '<img src="' + asset(g.cover) + '" alt="' + esc(g.title) + ' cover art" loading="lazy" decoding="async" width="320" height="180" />' +
+        '<span class="gplay" aria-hidden="true">' + ICON_PLAY + '</span>' +
+      '</div>' +
+      '<div class="gbody">' +
+        '<div class="gmeta"><span class="cdot" style="background:' + c.color + '"></span><span>' + esc(c.label) + '</span>' +
+          '<span class="gsession">' + esc(g.session) + '</span></div>' +
+        '<h3>' + esc(g.title) + '</h3>' +
+        '<p>' + esc(g.tagline) + '</p>' +
+        '<span class="gcta">Play free on Gametova' + ICON_ARROW + '</span>' +
+      '</div>' +
+    '</a>';
+  }
+  function renderGames() {
+    document.getElementById('gamesGrid').innerHTML = GAMES.map(gameCard).join('');
+  }
+  function applyGameFilter() {
+    document.querySelectorAll('#gamesGrid .gcard').forEach(function (card) {
+      card.classList.toggle('is-hidden', gameFilter !== 'all' && card.getAttribute('data-cat') !== gameFilter);
+    });
+    observeReveals(document.querySelectorAll('#gamesGrid .gcard:not(.is-hidden)'));
+  }
+
+  /* ---------- post cards ---------- */
+  function postCard(p, i) {
+    var c = catMeta(p.cat);
+    return '<a class="pcard reveal" data-cat="' + p.cat + '" data-index="' + i + '" href="' + ORIGIN + '/blog/' + encodeURIComponent(p.slug) +
+      '" target="_blank" rel="noopener" style="transition-delay:' + Math.min(i % 8, 7) * 55 + 'ms">' +
+      '<div class="pmedia">' +
+        '<img src="' + asset(p.cover) + '" alt="' + esc(p.title) + ' cover illustration" loading="lazy" decoding="async" width="320" height="180" />' +
+      '</div>' +
+      '<div class="pbody">' +
+        '<div class="pmeta">' +
+          '<span class="pill" style="color:' + c.color + ';background:' + c.soft + '"><span class="pd"></span>' + esc(c.label) + '</span>' +
+          '<time class="pdate" datetime="' + esc(p.date) + '">' + esc(formatDate(p.date)) + '</time>' +
+        '</div>' +
+        '<h3>' + esc(p.title) + '</h3>' +
+        '<p>' + esc(p.excerpt) + '</p>' +
+        '<span class="pcta">Read full guide' + ICON_ARROW + '</span>' +
+      '</div>' +
+    '</a>';
+  }
+  function renderPosts() {
+    document.getElementById('postsGrid').innerHTML = POSTS.map(postCard).join('');
+    document.getElementById('postsRemaining').textContent = String(POSTS.length);
+  }
+  function applyPostVisibility() {
+    var visibleMatched = 0;
+    document.querySelectorAll('#postsGrid .pcard').forEach(function (card) {
+      var matchCat = postFilter === 'all' || card.getAttribute('data-cat') === postFilter;
+      var withinExpand = postsExpanded || visibleMatched < POST_INITIAL;
+      var show = matchCat && withinExpand;
+      if (matchCat) visibleMatched++;
+      card.classList.toggle('is-hidden', !show);
+    });
+    var btn = document.getElementById('loadMorePosts');
+    var remaining = POSTS.filter(function (p) { return postFilter === 'all' || p.cat === postFilter; }).length;
+    btn.classList.toggle('is-hidden', postsExpanded || remaining <= POST_INITIAL);
+    btn.querySelector('span').textContent = String(Math.max(remaining - POST_INITIAL, 0));
+    observeReveals(document.querySelectorAll('#postsGrid .pcard:not(.is-hidden)'));
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var io = null;
+  function observeReveals(nodes) {
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach(function (n) { n.classList.add('is-visible'); });
+      return;
+    }
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    }
+    nodes.forEach(function (n) {
+      if (!n.classList.contains('is-visible')) io.observe(n);
+    });
+  }
+
+  /* ---------- header state ---------- */
+  function initHeader() {
+    var h = document.getElementById('siteHeader');
+    var onScroll = function () { h.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- scroll progress, scrollspy & mobile theme color ---------- */
+  function initScrollUI() {
+    var bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    var fill = document.createElement('i');
+    bar.appendChild(fill);
+    document.body.appendChild(bar);
+
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    var darkZones = ['.hero', '.guides', '.site-footer']
+      .map(function (s) { return document.querySelector(s); })
+      .filter(Boolean);
+    var THEME_DARK = '#111315';
+    var THEME_LIGHT = '#F6F4EE';
+    var ticking = false;
+
+    function topHitsDarkZone() {
+      var probe = 24;
+      for (var i = 0; i < darkZones.length; i++) {
+        var r = darkZones[i].getBoundingClientRect();
+        if (r.top <= probe && r.bottom > probe) return true;
+      }
+      return false;
+    }
+
+    function update() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      if (themeMeta) {
+        themeMeta.setAttribute('content', topHitsDarkZone() ? THEME_DARK : THEME_LIGHT);
+      }
+    }
+    function requestUpdate() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    update();
+
+    if ('IntersectionObserver' in window) {
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+      var linkById = {};
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        if (id && document.getElementById(id)) linkById[id] = a;
+      });
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var active = linkById[en.target.id];
+          if (!active || !en.isIntersecting) return;
+          navLinks.forEach(function (a) { a.classList.remove('is-active'); });
+          active.classList.add('is-active');
+        });
+      }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+      Object.keys(linkById).forEach(function (id) {
+        spy.observe(document.getElementById(id));
+      });
+    }
+  }
+
+  /* ---------- init ---------- */
+  document.getElementById('year').textContent = String(new Date().getFullYear());
+  document.querySelector('[data-count="games"]').textContent = String(GAMES.length);
+  document.querySelector('[data-count="posts"]').textContent = String(POSTS.length);
+
+  renderGames();
+  renderPosts();
+  renderChips('gameChips', GAMES, 'game');
+  renderChips('postChips', POSTS, 'post');
+
+  document.getElementById('loadMorePosts').addEventListener('click', function () {
+    postsExpanded = true;
+    this.setAttribute('aria-expanded', 'true');
+    applyPostVisibility();
+  });
+
+  applyGameFilter();
+  applyPostVisibility();
+  observeReveals(document.querySelectorAll('.section-head.reveal, .cta-band.reveal'));
+  initHeader();
+  initScrollUI();
+})();
+</script>
+</body>
+</html>
