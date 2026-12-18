@@ -187,35 +187,8 @@ h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.02
 .stat .num{font-family:var(--font-display);font-size:clamp(1.55rem,2.6vw,2.05rem);font-weight:800;color:var(--volt);line-height:1;letter-spacing:-.02em}
 .stat .lbl{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--on-dark-muted);margin-top:8px}
 @media(max-width:560px){
-  .hero{padding-top:calc(var(--header-h) + 30px);padding-bottom:56px}
-  .hero h1{font-size:clamp(2.2rem,9vw,2.7rem)}
-  .hero-lead{margin-bottom:24px}
-  .hero-cta{width:100%;flex-direction:column;align-items:stretch;gap:12px}
-  .hero-cta .btn{width:100%}
-  .hero-trust{width:100%;margin-top:22px;gap:9px 16px}
-  .hero-stats{grid-template-columns:repeat(2,1fr);gap:12px;width:100%;margin-top:28px;padding-top:0;border-top:0}
-  .stat{background:rgba(246,244,238,.05);border:1px solid rgba(246,244,238,.12);border-radius:14px;padding:13px 15px}
-  .stat .num{font-size:1.5rem}
-  .stat .lbl{margin-top:6px}
-  .cartridge-back{display:none}
-  .float-badge{left:50%;transform:translateX(-50%);bottom:-20px;animation:none;white-space:nowrap}
-  .hero-visual{padding:20px 6px 32px;margin:14px 0 8px}
-  .cards-grid{gap:16px}
-  .gbody{padding:14px 15px 16px}
-  .pbody{padding:15px 16px 17px}
-  .load-more-row{margin-top:30px}
-  .load-more-row .btn{width:100%;max-width:420px}
-  .section-head{gap:18px;margin-bottom:24px}
-  .head-link{width:100%;justify-content:center;padding:13px 16px}
-  .cta-actions{flex-direction:column;align-items:stretch;gap:12px;max-width:420px;margin-inline:auto}
-  .cta-actions .btn{width:100%}
-  .f-langs a{padding:8px 12px}
-  .f-col ul{gap:2px}
-  .f-col a{display:inline-block;padding:7px 0}
-}
-@media(max-width:380px){
-  .hero-trust{font-size:10px;letter-spacing:.07em}
-  .float-badge{font-size:9.5px;padding:9px 12px 9px 9px}
+  .hero{padding-top:calc(var(--header-h) + 36px)}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:20px 28px;width:100%}
 }
 
 /* Hero visual — layered game cartridges */
@@ -459,6 +432,42 @@ h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.02
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .reveal{opacity:1;transform:none}
+}
+
+/* ============================================================
+   Mobile refinement pass (kept last so equal-specificity
+   overrides win over component defaults)
+   ============================================================ */
+@media(max-width:560px){
+  .hero{padding-top:calc(var(--header-h) + 30px);padding-bottom:58px}
+  .hero h1{font-size:clamp(2.2rem,9vw,2.7rem)}
+  .hero-lead{margin-bottom:24px}
+  .hero-cta{width:100%;flex-direction:column;align-items:stretch;gap:12px}
+  .hero-cta .btn{width:100%}
+  .hero-trust{width:100%;margin-top:22px;gap:9px 16px}
+  .hero-stats{gap:12px;margin-top:28px;padding-top:0;border-top:0}
+  .stat{background:rgba(246,244,238,.05);border:1px solid rgba(246,244,238,.12);border-radius:14px;padding:13px 15px}
+  .stat .num{font-size:1.5rem}
+  .stat .lbl{margin-top:6px}
+  .hero-visual{padding:20px 6px 36px;margin:12px 0 6px}
+  .cartridge-back{display:none}
+  .float-badge{left:50%;bottom:-14px;transform:translateX(-50%);animation:none;white-space:nowrap}
+  .cards-grid{gap:16px}
+  .gbody{padding:14px 15px 16px}
+  .pbody{padding:15px 16px 17px}
+  .section-head{gap:18px;margin-bottom:24px}
+  .head-link{width:100%;justify-content:center;padding:13px 16px}
+  .load-more-row{margin-top:30px}
+  .load-more-row .btn{width:100%;max-width:420px}
+  .cta-actions{flex-direction:column;align-items:stretch;gap:12px;max-width:420px;margin-inline:auto}
+  .cta-actions .btn{width:100%}
+  .f-langs a{padding:8px 12px}
+  .f-col ul{gap:2px}
+  .f-col a{display:inline-block;padding:7px 0}
+}
+@media(max-width:380px){
+  .hero-trust{font-size:10px;letter-spacing:.07em}
+  .float-badge{font-size:9.5px;padding:9px 12px 9px 9px}
 }
 </style>
 </head>
