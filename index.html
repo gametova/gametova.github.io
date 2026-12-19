@@ -7,12 +7,46 @@
 <meta name="description" content="A compact showcase of every Gametova original HTML5 game and tested strategy guide. Click any card to open the full game or article on gametova.com." />
 <meta name="theme-color" content="#111315" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23111315'/%3E%3Crect x='10' y='10' width='44' height='44' rx='8' fill='%23C8F135'/%3E%3Cpath d='M22 26H30V38H22V26Z' fill='%23111315'/%3E%3Cpath d='M18 30H34V34H18V30Z' fill='%23111315'/%3E%3Ccircle cx='43' cy='28' r='4' fill='%23FF4D2E'/%3E%3Ccircle cx='38' cy='37' r='4' fill='%23111315'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="https://gametova.com/apple-touch-icon.png" sizes="180x180" />
+
+<!-- ===== Canonical & crawl directives ===== -->
+<link rel="canonical" href="https://gametova.github.io/" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="author" content="Gametova" />
+<link rel="sitemap" type="application/xml" title="Gametova Lite Sitemap" href="https://gametova.github.io/sitemap.xml" />
+
+<!-- ===== Open Graph (Facebook / LinkedIn / messaging) ===== -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Gametova" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://gametova.github.io/" />
+<meta property="og:title" content="Gametova Lite — Free Browser Games &amp; Field Guides" />
+<meta property="og:description" content="A compact showcase of every Gametova original HTML5 game and tested strategy guide. Click any card to open the full game or article on gametova.com." />
+<meta property="og:image" content="https://gametova.com/images/og/default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Gametova — free HTML5 browser games and play-tested strategy guides" />
+
+<!-- ===== Twitter / X card ===== -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Gametova Lite — Free Browser Games &amp; Field Guides" />
+<meta name="twitter:description" content="13 original HTML5 games and 23 tested strategy guides in one fast, no-download showcase." />
+<meta name="twitter:image" content="https://gametova.com/images/og/default.png" />
+<meta name="twitter:image:alt" content="Gametova — free HTML5 browser games and play-tested strategy guides" />
+
+<!-- Third-party origins: cover images are served from the main site / CDN -->
+<link rel="preconnect" href="https://gametova.com" />
+<link rel="dns-prefetch" href="https://gametova.com" />
+<link rel="preconnect" href="https://cdn.gametova.com" />
+<link rel="dns-prefetch" href="https://cdn.gametova.com" />
 
 <!-- Fonts load non-blocking; the page is fully readable with system fallbacks first -->
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" media="print" onload="this.media='all'" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@700;800&display=swap" /></noscript>
+<noscript><style>#loadMorePosts{display:none!important}</style></noscript>
 
 <style>
 /* ============================================================
@@ -410,7 +444,7 @@ h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.02
   border:1.5px solid rgba(246,244,238,.22);transition:140ms;
 }
 .f-langs a:hover{color:var(--ink);background:var(--volt);border-color:var(--volt)}
-.f-col h4{font-family:var(--font-mono);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--volt);margin:0 0 15px}
+.f-col h2{font-family:var(--font-mono);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--volt);margin:0 0 15px}
 .f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .f-col a{color:var(--on-dark-muted);text-decoration:none;font-size:14px;transition:color .14s}
 .f-col a:hover{color:var(--volt)}
@@ -469,7 +503,753 @@ h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.02
   .hero-trust{font-size:10px;letter-spacing:.07em}
   .float-badge{font-size:9.5px;padding:9px 12px 9px 9px}
 }
+/* ---------- No-JS static link fallback (crawlable when JS is off) ---------- */
+.noscript-links{margin-top:30px;border:2px solid var(--ink);border-radius:16px;background:var(--surface);padding:24px 26px;box-shadow:4px 4px 0 var(--ink)}
+.noscript-links h3{font-size:17px;margin:0 0 6px}
+.noscript-links .ns-hint{margin:0 0 16px;color:var(--ink-2);font-size:14px}
+.noscript-links ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.noscript-links li{padding-bottom:12px;border-bottom:1px dashed var(--line-subtle)}
+.noscript-links li:last-child{padding-bottom:0;border-bottom:0}
+.noscript-links a.ns-title{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.noscript-links .ns-meta{display:block;font-size:13.5px;color:var(--ink-2);margin-top:3px}
+.noscript-links time{font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin-left:8px;white-space:nowrap}
 </style>
+<!-- SEO_JSONLD_START: static structured data, keep in sync with GAMES/POSTS below -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gametova.com/#organization",
+      "name": "Gametova",
+      "url": "https://gametova.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://gametova.com/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gametova.github.io/#website",
+      "url": "https://gametova.github.io/",
+      "name": "Gametova Lite",
+      "alternateName": "Gametova",
+      "description": "A compact showcase of every Gametova original HTML5 game and tested strategy guide. Click any card to open the full game or article on gametova.com.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://gametova.com/#organization"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://gametova.github.io/#webpage",
+      "url": "https://gametova.github.io/",
+      "name": "Gametova Lite — Free Browser Games & Field Guides",
+      "description": "A compact showcase of every Gametova original HTML5 game and tested strategy guide. Click any card to open the full game or article on gametova.com.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://gametova.github.io/#website"
+      },
+      "about": {
+        "@id": "https://gametova.com/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://gametova.com/images/og/default.png",
+        "width": 1200,
+        "height": 630
+      },
+      "dateModified": "2026-12-19"
+    },
+    {
+      "@type": "ItemList",
+      "name": "Original H5 Games",
+      "numberOfItems": 13,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Pulse Stack",
+            "description": "One-button precision tower stacking with combo slab expansion.",
+            "image": "https://gametova.com/images/cover-pulse-stack.webp",
+            "url": "https://gametova.com/game/pulse-stack",
+            "genre": "Arcade & Reflex",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Clue Grid",
+            "description": "No-guess suspect deduction grid with Daily and Unlimited 3×4, 4×4, and 4×5 boards.",
+            "image": "https://gametova.com/images/cover-clue-grid.svg",
+            "url": "https://gametova.com/game/clue-grid",
+            "genre": "Puzzle & Merge",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Pip Grid",
+            "description": "Daily & unlimited domino region logic puzzle with 3 grid sizes.",
+            "image": "https://gametova.com/images/cover-pip-grid.webp",
+            "url": "https://gametova.com/game/pip-grid",
+            "genre": "Puzzle & Merge",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Cryptic Bit",
+            "description": "Unlimited cryptic clue practice with 120 verified clues and color-coded hints.",
+            "image": "https://gametova.com/images/cover-cryptic-bit.svg",
+            "url": "https://gametova.com/game/cryptic-bit",
+            "genre": "Puzzle & Merge",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Grid Fuse",
+            "description": "High-stakes 5×5 roguelike number merger with Boss Sectors, Bombs & Overclock Chips.",
+            "image": "https://gametova.com/images/cover-grid-fuse.webp",
+            "url": "https://gametova.com/game/grid-fuse",
+            "genre": "Puzzle & Merge",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Ricochet Pit",
+            "description": "Browser roguelite brick-breaker with 15 orb fusions, Catch Overdrive, and a shared Daily Pit.",
+            "image": "https://gametova.com/images/cover-ricochet-pit.svg",
+            "url": "https://gametova.com/game/ricochet-pit",
+            "genre": "Arcade & Reflex",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Pack Clash",
+            "description": "Expanding 6×5 backpack auto-battler with drag-merge, mythic forging & Endless mode.",
+            "image": "https://gametova.com/images/cover-pack-clash.webp",
+            "url": "https://gametova.com/game/pack-clash",
+            "genre": "Strategy & Roguelike",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Debt Reel",
+            "description": "5×3 slot-quota roguelike with 18 charms, Warden AI, and shared Daily Cell seeds.",
+            "image": "https://gametova.com/images/cover-debt-reel.svg",
+            "url": "https://gametova.com/game/debt-reel",
+            "genre": "Strategy & Roguelike",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Deep Cut",
+            "description": "Reverse rarity trivia with 30s free retries, 1,500+ answers, and Too Clever crowd traps.",
+            "image": "https://gametova.com/images/cover-deep-cut.webp",
+            "url": "https://gametova.com/game/deep-cut",
+            "genre": "Puzzle & Merge",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Bolt Stack",
+            "description": "Tactile hex-nut color sorting across 100+ clean progressive levels.",
+            "image": "https://gametova.com/images/cover-bolt-stack.webp",
+            "url": "https://gametova.com/game/bolt-stack",
+            "genre": "Puzzle & Merge",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Shard Buster",
+            "description": "Active mouse-sweep incremental with a 12-node skill tree and true boss ending.",
+            "image": "https://gametova.com/images/cover-shard-buster.webp",
+            "url": "https://gametova.com/game/shard-buster",
+            "genre": "Clicker & Idle",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Zip Path",
+            "description": "One-stroke numbered path puzzle with Daily Trio boards, walls, and endless runs.",
+            "image": "https://gametova.com/images/cover-zip-path.webp",
+            "url": "https://gametova.com/game/zip-path",
+            "genre": "Puzzle & Merge",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Draft Manor",
+            "description": "5×5 architectural blueprint room-drafting roguelike with 18 rooms & locked north doors.",
+            "image": "https://gametova.com/images/cover-draft-manor.webp",
+            "url": "https://gametova.com/game/draft-manor",
+            "genre": "Strategy & Roguelike",
+            "gamePlatform": "Web Browser",
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Tested Strategy Guides",
+      "numberOfItems": 23,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Article",
+            "headline": "2048 Similar Games: Free Browser Picks, Roguelikes & Strategy",
+            "description": "Real 2048 alternatives that change the rules instead of the art: free browser picks, roguelike 2048 runs in Grid Fuse, paid staples, and a corner-strategy fix.",
+            "image": "https://gametova.com/images/cover-blog-2048-similar-games.svg",
+            "datePublished": "2026-12-13",
+            "url": "https://gametova.com/blog/2048-similar-games",
+            "mainEntityOfPage": "https://gametova.com/blog/2048-similar-games",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Article",
+            "headline": "7 Games Like Dirt Town (Dirt Physics, Heavy Machines & a Free Demo)",
+            "description": "Dirt Town's whole map is one dirt simulation. Here are 7 games sorted by what their ground actually does, an honest answer on browser versions, and a starter walkthrough with sell prices.",
+            "image": "https://gametova.com/images/cover-blog-games-like-dirt-town.svg",
+            "datePublished": "2026-12-14",
+            "url": "https://gametova.com/blog/games-like-dirt-town",
+            "mainEntityOfPage": "https://gametova.com/blog/games-like-dirt-town",
+            "articleSection": "Strategy & Roguelike",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Article",
+            "headline": "6 Games Like BALL x PIT (Free Browser & Steam Picks by Core Loop)",
+            "description": "BALL x PIT tapes three genres together, so generic roguelite lists miss the mark. Here are 6 verified browser and Steam games sorted by the exact loop you want next.",
+            "image": "https://gametova.com/images/cover-blog-ball-x-pit.svg",
+            "datePublished": "2026-12-09",
+            "url": "https://gametova.com/blog/games-like-ball-x-pit",
+            "mainEntityOfPage": "https://gametova.com/blog/games-like-ball-x-pit",
+            "articleSection": "Arcade & Reflex",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Article",
+            "headline": "6 Games Like CloverPit (Slot Roguelikes, Horror Odds & Free Demos)",
+            "description": "Generic roguelike lists miss what makes CloverPit tick. Here are 6 verified picks split across slot quotas, claustrophobic odds, and free web demos, plus 3 debt-curve tips.",
+            "image": "https://gametova.com/images/cover-blog-cloverpit.svg",
+            "datePublished": "2026-12-09",
+            "url": "https://gametova.com/blog/games-like-cloverpit",
+            "mainEntityOfPage": "https://gametova.com/blog/games-like-cloverpit",
+            "articleSection": "Strategy & Roguelike",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Article",
+            "headline": "Clues by Sam Archive Guide & 7 Games Like Clues by Sam (No Guessing)",
+            "description": "Finished today’s Clues by Sam board too quickly? Here is how the official archive, weekly newsletter, and 50-puzzle packs work, plus 7 verified no-guess alternatives.",
+            "image": "https://gametova.com/images/cover-blog-clues-by-sam.svg",
+            "datePublished": "2026-12-07",
+            "url": "https://gametova.com/blog/games-like-clues-by-sam",
+            "mainEntityOfPage": "https://gametova.com/blog/games-like-clues-by-sam",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Article",
+            "headline": "5 Free Games Like Minute Cryptic (Unlimited Practice + Clue Walkthrough)",
+            "description": "Official Minute Cryptic locks its archive behind a paid membership. Here are 5 verified browser games for free daily or unlimited cryptic practice, plus a 4-step decoding guide.",
+            "image": "https://gametova.com/images/cover-blog-minute-cryptic.svg",
+            "datePublished": "2026-12-07",
+            "url": "https://gametova.com/blog/games-like-minute-cryptic",
+            "mainEntityOfPage": "https://gametova.com/blog/games-like-minute-cryptic",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Article",
+            "headline": "6 Games Like Murdle (Free Browser Grids + Weekend Liar Walkthrough)",
+            "description": "Official Murdle stops at one daily case. Here are 6 verified logic-grid and mystery deduction games across browser and PC, plus a truth-table method for weekend liar cases.",
+            "image": "https://gametova.com/images/cover-blog-murdle.svg",
+            "datePublished": "2026-12-07",
+            "url": "https://gametova.com/blog/games-like-murdle",
+            "mainEntityOfPage": "https://gametova.com/blog/games-like-murdle",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Article",
+            "headline": "Pulse Stack High-Score Guide: How to Chain 15+ Perfect Drops",
+            "description": "Break past 50 points in Pulse Stack using single-edge alignment, audio rhythm cues, and the 5-hit Expand and Overdrive Shield mechanics.",
+            "image": "https://gametova.com/images/cover-blog-pulse-stack.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/pulse-stack-high-score-guide",
+            "mainEntityOfPage": "https://gametova.com/blog/pulse-stack-high-score-guide",
+            "articleSection": "Arcade & Reflex",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Article",
+            "headline": "5 Best Free Nut Sort & Screw Sort Browser Games (2 Genres Explained)",
+            "description": "Viral clips bundle two different puzzle genres under Nut and Screw Sort. Here are five verified browser games across color stacking, plank unbolting, and tube sorting.",
+            "image": "https://gametova.com/images/cover-blog-nutsort.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/best-free-nut-sort-screw-sort-browser-games",
+            "mainEntityOfPage": "https://gametova.com/blog/best-free-nut-sort-screw-sort-browser-games",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Article",
+            "headline": "7 Best Short Incremental Browser Games With a Real Ending (15 Min to 4 Hours)",
+            "description": "Skip multi-week idle tabs. Here are seven verified free browser incrementals with concrete finish lines, grouped by how much time you actually have.",
+            "image": "https://gametova.com/images/cover-blog-short-incrementals.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/best-short-finishable-incremental-browser-games",
+            "mainEntityOfPage": "https://gametova.com/blog/best-short-finishable-incremental-browser-games",
+            "articleSection": "Clicker & Idle",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Article",
+            "headline": "4 Free Browser Games Like Balatro (Poker, Dice, Quotas & Cards)",
+            "description": "LocalThunk’s Balatro has no free browser edition. These four verified web games cover poker combos, dice relics, boss score quotas, and 44-card dungeon math.",
+            "image": "https://gametova.com/images/cover-blog-balatro.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/browser-games-like-balatro",
+            "mainEntityOfPage": "https://gametova.com/blog/browser-games-like-balatro",
+            "articleSection": "Strategy & Roguelike",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Article",
+            "headline": "How to Solve Domino Region Puzzles Faster (5 Deduction Rules)",
+            "description": "Cut your solve time on 4×4 and 5×4 domino constraint boards with a three-stage routine: opening bounds, cross-border bridging, and parity checks.",
+            "image": "https://gametova.com/images/cover-blog-domino-guide.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/domino-region-puzzle-strategy-guide",
+            "mainEntityOfPage": "https://gametova.com/blog/domino-region-puzzle-strategy-guide",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Article",
+            "headline": "4 Free Browser Games Like Backpack Battles (Official Demo + Web Picks)",
+            "description": "PlayWithFurcifer still hosts the official Backpack Battles demo in a browser, though Unity WebGL is heavy. Here is how it compares with three lighter web options.",
+            "image": "https://gametova.com/images/cover-blog-backpack.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/free-browser-games-like-backpack-battles",
+            "mainEntityOfPage": "https://gametova.com/blog/free-browser-games-like-backpack-battles",
+            "articleSection": "Strategy & Roguelike",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Article",
+            "headline": "7 Best Free Browser Games Like Blue Prince (No Download)",
+            "description": "Blue Prince has no official web port, and most lists only link to paid Steam titles. Here are 7 verified free browser games covering room drafting, mansion mysteries, and grid math.",
+            "image": "https://gametova.com/images/cover-blog-blue-prince.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/free-browser-games-like-blue-prince",
+            "mainEntityOfPage": "https://gametova.com/blog/free-browser-games-like-blue-prince",
+            "articleSection": "Strategy & Roguelike",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Article",
+            "headline": "5 Free Browser Games Like Nodebuster (Active Runs & Real Endings)",
+            "description": "Nodebuster is a paid Steam release with no web port. Here are 5 verified free browser incrementals tested on hands-on cursor control, upgrade punch, and real endings.",
+            "image": "https://gametova.com/images/cover-blog-nodebuster.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/free-browser-games-like-nodebuster",
+            "mainEntityOfPage": "https://gametova.com/blog/free-browser-games-like-nodebuster",
+            "articleSection": "Clicker & Idle",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Article",
+            "headline": "6 Free Browser Games Like Krillion (Unlimited Dives + Crowd-Trap Guide)",
+            "description": "Official Krillion wraps up in three minutes. Compare 6 verified free browser games that reward rare answers and lateral recall, plus a guide to dodging crowd traps.",
+            "image": "https://gametova.com/images/cover-blog-krillion.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/games-like-krillion-unlimited",
+            "mainEntityOfPage": "https://gametova.com/blog/games-like-krillion-unlimited",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Article",
+            "headline": "5 Free Games Like LinkedIn Zip (Unlimited One-Stroke Path Puzzles)",
+            "description": "Finished LinkedIn Zip in 45 seconds and stuck behind the daily limit? Compare five login-free browser path puzzles plus three quick rules that prevent dead ends.",
+            "image": "https://gametova.com/images/cover-blog-zip.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/games-like-linkedin-zip-unlimited",
+            "mainEntityOfPage": "https://gametova.com/blog/games-like-linkedin-zip-unlimited",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "Article",
+            "headline": "6 Free Unlimited Browser Games Like NYT Pips (+ Forced-Move Cheat Sheet)",
+            "description": "NYT Pips locks out after three daily boards. Compare 6 verified free unlimited browser alternatives mapped to domino tiling and cage math, plus a forced-move cheat sheet.",
+            "image": "https://gametova.com/images/cover-blog-nyt-pips.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/games-like-nyt-pips-unlimited",
+            "mainEntityOfPage": "https://gametova.com/blog/games-like-nyt-pips-unlimited",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "Article",
+            "headline": "Pack Clash Placement, Economy & Forge Guide: Mastering Synergies Across All 7 Waves",
+            "description": "Stop crowding gems into dead corners. Learn how to expand a 6×5 backpack, manage 10–30G interest, forge all 8 Mythic recipes, and counter Wave 3 Thorns through Wave 7 Iron Vault Boss.",
+            "image": "https://gametova.com/images/cover-blog-pack-guide.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/inventory-auto-battler-synergy-guide",
+            "mainEntityOfPage": "https://gametova.com/blog/inventory-auto-battler-synergy-guide",
+            "articleSection": "Strategy & Roguelike",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "Article",
+            "headline": "How to Beat Hard Levels in Nut Sort & Bolt Stack (4 Deadlock-Proof Rules)",
+            "description": "Stop filling both empty rods on turn 2. Use these four repeatable color-sorting rules to clear 7- and 8-color Nut Sort puzzles cleanly without getting trapped.",
+            "image": "https://gametova.com/images/cover-blog-nutsort-tips.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/nut-sort-puzzle-hard-level-tips",
+            "mainEntityOfPage": "https://gametova.com/blog/nut-sort-puzzle-hard-level-tips",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "item": {
+            "@type": "Article",
+            "headline": "LinkedIn Zip Strategy Tips: Fix Dead Ends on One-Stroke Path Grids",
+            "description": "Most LinkedIn Zip runs break on greedy 2-to-3 shortcuts that seal off a pocket. Learn degree-2 wall tunnels, checkerboard parity, and live 6x7 practice habits.",
+            "image": "https://gametova.com/images/cover-blog-zip-tips.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/one-stroke-path-puzzle-tips",
+            "mainEntityOfPage": "https://gametova.com/blog/one-stroke-path-puzzle-tips",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "item": {
+            "@type": "Article",
+            "headline": "How to Score 900m+ in Krillion & Deep Cut: Beating ‘Too Clever!’ Crowd Traps",
+            "description": "Obvious answers aren’t the only threat in reverse-rarity trivia. Learn how to dodge ‘Too Clever!’ crowd jams, pace your 30-second unlimited retries, and pull verified 900–1,000m picks.",
+            "image": "https://gametova.com/images/cover-blog-rarity-tips.svg",
+            "datePublished": "2026-12-04",
+            "url": "https://gametova.com/blog/rarity-trivia-high-score-tips",
+            "mainEntityOfPage": "https://gametova.com/blog/rarity-trivia-high-score-tips",
+            "articleSection": "Puzzle & Merge",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "item": {
+            "@type": "Article",
+            "headline": "Room-Drafting Roguelike Strategy Guide: 18-Room Step Math, Seal Routes & North Locks",
+            "description": "With 18 starting Steps, locked northern doors, and a golden Seal tile pulling you off the center line, Draft Manor punishes blind northward sprinting. Use this 18-room economy table, 5 field-tested rules, and a worked route to reach Room 25 consistently.",
+            "image": "https://gametova.com/images/cover-blog-draft-guide.svg",
+            "datePublished": "2026-12-06",
+            "url": "https://gametova.com/blog/room-drafting-roguelike-strategy-guide",
+            "mainEntityOfPage": "https://gametova.com/blog/room-drafting-roguelike-strategy-guide",
+            "articleSection": "Strategy & Roguelike",
+            "author": {
+              "@id": "https://gametova.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://gametova.com/#organization"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- SEO_JSONLD_END -->
 </head>
 
 <body>
@@ -593,6 +1373,29 @@ h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.02
 
       <div class="chips" id="gameChips" role="group" aria-label="Filter games by category"></div>
       <div class="cards-grid" id="gamesGrid"></div>
+<!-- NS_GAMES_START: crawlable fallback when JavaScript is disabled -->
+<noscript>
+  <div class="noscript-links">
+    <h3>All 13 original games</h3>
+    <p class="ns-hint">JavaScript is off, so the filterable grid is replaced with direct links. Every game opens on gametova.com.</p>
+    <ul>
+        <li><a class="ns-title" href="https://gametova.com/game/pulse-stack">Pulse Stack</a><span class="ns-meta">One-button precision tower stacking with combo slab expansion.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/clue-grid">Clue Grid</a><span class="ns-meta">No-guess suspect deduction grid with Daily and Unlimited 3×4, 4×4, and 4×5 boards.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/pip-grid">Pip Grid</a><span class="ns-meta">Daily &amp; unlimited domino region logic puzzle with 3 grid sizes.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/cryptic-bit">Cryptic Bit</a><span class="ns-meta">Unlimited cryptic clue practice with 120 verified clues and color-coded hints.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/grid-fuse">Grid Fuse</a><span class="ns-meta">High-stakes 5×5 roguelike number merger with Boss Sectors, Bombs &amp; Overclock Chips.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/ricochet-pit">Ricochet Pit</a><span class="ns-meta">Browser roguelite brick-breaker with 15 orb fusions, Catch Overdrive, and a shared Daily Pit.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/pack-clash">Pack Clash</a><span class="ns-meta">Expanding 6×5 backpack auto-battler with drag-merge, mythic forging &amp; Endless mode.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/debt-reel">Debt Reel</a><span class="ns-meta">5×3 slot-quota roguelike with 18 charms, Warden AI, and shared Daily Cell seeds.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/deep-cut">Deep Cut</a><span class="ns-meta">Reverse rarity trivia with 30s free retries, 1,500+ answers, and Too Clever crowd traps.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/bolt-stack">Bolt Stack</a><span class="ns-meta">Tactile hex-nut color sorting across 100+ clean progressive levels.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/shard-buster">Shard Buster</a><span class="ns-meta">Active mouse-sweep incremental with a 12-node skill tree and true boss ending.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/zip-path">Zip Path</a><span class="ns-meta">One-stroke numbered path puzzle with Daily Trio boards, walls, and endless runs.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/game/draft-manor">Draft Manor</a><span class="ns-meta">5×5 architectural blueprint room-drafting roguelike with 18 rooms &amp; locked north doors.</span></li>
+    </ul>
+  </div>
+</noscript>
+<!-- NS_GAMES_END -->
     </div>
   </section>
 
@@ -613,6 +1416,39 @@ h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.02
 
       <div class="chips" id="postChips" role="group" aria-label="Filter guides by category"></div>
       <div class="cards-grid" id="postsGrid"></div>
+<!-- NS_POSTS_START: crawlable fallback when JavaScript is disabled -->
+<noscript>
+  <div class="noscript-links">
+    <h3>All 23 strategy guides</h3>
+    <p class="ns-hint">JavaScript is off, so the filterable grid is replaced with direct article links. Every guide opens on gametova.com.</p>
+    <ul>
+        <li><a class="ns-title" href="https://gametova.com/blog/2048-similar-games">2048 Similar Games: Free Browser Picks, Roguelikes &amp; Strategy</a><time datetime="2026-12-13">Dec 13, 2026</time><span class="ns-meta">Real 2048 alternatives that change the rules instead of the art: free browser picks, roguelike 2048 runs in Grid Fuse, paid staples, and a corner-strategy fix.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/games-like-dirt-town">7 Games Like Dirt Town (Dirt Physics, Heavy Machines &amp; a Free Demo)</a><time datetime="2026-12-14">Dec 14, 2026</time><span class="ns-meta">Dirt Town's whole map is one dirt simulation. Here are 7 games sorted by what their ground actually does, an honest answer on browser versions, and a starter walkthrough with sell prices.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/games-like-ball-x-pit">6 Games Like BALL x PIT (Free Browser &amp; Steam Picks by Core Loop)</a><time datetime="2026-12-09">Dec 9, 2026</time><span class="ns-meta">BALL x PIT tapes three genres together, so generic roguelite lists miss the mark. Here are 6 verified browser and Steam games sorted by the exact loop you want next.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/games-like-cloverpit">6 Games Like CloverPit (Slot Roguelikes, Horror Odds &amp; Free Demos)</a><time datetime="2026-12-09">Dec 9, 2026</time><span class="ns-meta">Generic roguelike lists miss what makes CloverPit tick. Here are 6 verified picks split across slot quotas, claustrophobic odds, and free web demos, plus 3 debt-curve tips.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/games-like-clues-by-sam">Clues by Sam Archive Guide &amp; 7 Games Like Clues by Sam (No Guessing)</a><time datetime="2026-12-07">Dec 7, 2026</time><span class="ns-meta">Finished today’s Clues by Sam board too quickly? Here is how the official archive, weekly newsletter, and 50-puzzle packs work, plus 7 verified no-guess alternatives.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/games-like-minute-cryptic">5 Free Games Like Minute Cryptic (Unlimited Practice + Clue Walkthrough)</a><time datetime="2026-12-07">Dec 7, 2026</time><span class="ns-meta">Official Minute Cryptic locks its archive behind a paid membership. Here are 5 verified browser games for free daily or unlimited cryptic practice, plus a 4-step decoding guide.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/games-like-murdle">6 Games Like Murdle (Free Browser Grids + Weekend Liar Walkthrough)</a><time datetime="2026-12-07">Dec 7, 2026</time><span class="ns-meta">Official Murdle stops at one daily case. Here are 6 verified logic-grid and mystery deduction games across browser and PC, plus a truth-table method for weekend liar cases.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/pulse-stack-high-score-guide">Pulse Stack High-Score Guide: How to Chain 15+ Perfect Drops</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Break past 50 points in Pulse Stack using single-edge alignment, audio rhythm cues, and the 5-hit Expand and Overdrive Shield mechanics.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/best-free-nut-sort-screw-sort-browser-games">5 Best Free Nut Sort &amp; Screw Sort Browser Games (2 Genres Explained)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Viral clips bundle two different puzzle genres under Nut and Screw Sort. Here are five verified browser games across color stacking, plank unbolting, and tube sorting.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/best-short-finishable-incremental-browser-games">7 Best Short Incremental Browser Games With a Real Ending (15 Min to 4 Hours)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Skip multi-week idle tabs. Here are seven verified free browser incrementals with concrete finish lines, grouped by how much time you actually have.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/browser-games-like-balatro">4 Free Browser Games Like Balatro (Poker, Dice, Quotas &amp; Cards)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">LocalThunk’s Balatro has no free browser edition. These four verified web games cover poker combos, dice relics, boss score quotas, and 44-card dungeon math.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/domino-region-puzzle-strategy-guide">How to Solve Domino Region Puzzles Faster (5 Deduction Rules)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Cut your solve time on 4×4 and 5×4 domino constraint boards with a three-stage routine: opening bounds, cross-border bridging, and parity checks.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/free-browser-games-like-backpack-battles">4 Free Browser Games Like Backpack Battles (Official Demo + Web Picks)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">PlayWithFurcifer still hosts the official Backpack Battles demo in a browser, though Unity WebGL is heavy. Here is how it compares with three lighter web options.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/free-browser-games-like-blue-prince">7 Best Free Browser Games Like Blue Prince (No Download)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Blue Prince has no official web port, and most lists only link to paid Steam titles. Here are 7 verified free browser games covering room drafting, mansion mysteries, and grid math.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/free-browser-games-like-nodebuster">5 Free Browser Games Like Nodebuster (Active Runs &amp; Real Endings)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Nodebuster is a paid Steam release with no web port. Here are 5 verified free browser incrementals tested on hands-on cursor control, upgrade punch, and real endings.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/games-like-krillion-unlimited">6 Free Browser Games Like Krillion (Unlimited Dives + Crowd-Trap Guide)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Official Krillion wraps up in three minutes. Compare 6 verified free browser games that reward rare answers and lateral recall, plus a guide to dodging crowd traps.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/games-like-linkedin-zip-unlimited">5 Free Games Like LinkedIn Zip (Unlimited One-Stroke Path Puzzles)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Finished LinkedIn Zip in 45 seconds and stuck behind the daily limit? Compare five login-free browser path puzzles plus three quick rules that prevent dead ends.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/games-like-nyt-pips-unlimited">6 Free Unlimited Browser Games Like NYT Pips (+ Forced-Move Cheat Sheet)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">NYT Pips locks out after three daily boards. Compare 6 verified free unlimited browser alternatives mapped to domino tiling and cage math, plus a forced-move cheat sheet.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/inventory-auto-battler-synergy-guide">Pack Clash Placement, Economy &amp; Forge Guide: Mastering Synergies Across All 7 Waves</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Stop crowding gems into dead corners. Learn how to expand a 6×5 backpack, manage 10–30G interest, forge all 8 Mythic recipes, and counter Wave 3 Thorns through Wave 7 Iron Vault Boss.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/nut-sort-puzzle-hard-level-tips">How to Beat Hard Levels in Nut Sort &amp; Bolt Stack (4 Deadlock-Proof Rules)</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Stop filling both empty rods on turn 2. Use these four repeatable color-sorting rules to clear 7- and 8-color Nut Sort puzzles cleanly without getting trapped.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/one-stroke-path-puzzle-tips">LinkedIn Zip Strategy Tips: Fix Dead Ends on One-Stroke Path Grids</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Most LinkedIn Zip runs break on greedy 2-to-3 shortcuts that seal off a pocket. Learn degree-2 wall tunnels, checkerboard parity, and live 6x7 practice habits.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/rarity-trivia-high-score-tips">How to Score 900m+ in Krillion &amp; Deep Cut: Beating ‘Too Clever!’ Crowd Traps</a><time datetime="2026-12-04">Dec 4, 2026</time><span class="ns-meta">Obvious answers aren’t the only threat in reverse-rarity trivia. Learn how to dodge ‘Too Clever!’ crowd jams, pace your 30-second unlimited retries, and pull verified 900–1,000m picks.</span></li>
+        <li><a class="ns-title" href="https://gametova.com/blog/room-drafting-roguelike-strategy-guide">Room-Drafting Roguelike Strategy Guide: 18-Room Step Math, Seal Routes &amp; North Locks</a><time datetime="2026-12-06">Dec 6, 2026</time><span class="ns-meta">With 18 starting Steps, locked northern doors, and a golden Seal tile pulling you off the center line, Draft Manor punishes blind northward sprinting. Use this 18-room economy table, 5 field-tested rules, and a worked route to reach Room 25 consistently.</span></li>
+    </ul>
+  </div>
+</noscript>
+<!-- NS_POSTS_END -->
 
       <div class="load-more-row">
         <button class="btn btn-primary" id="loadMorePosts" type="button" aria-expanded="false">
@@ -673,7 +1509,7 @@ h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.02
       </div>
 
       <div class="f-col">
-        <h4>Explore</h4>
+        <h2 class="f-col-title">Explore</h2>
         <ul>
           <li><a href="https://gametova.com/games" target="_blank" rel="noopener">All games</a></li>
           <li><a href="https://gametova.com/blog" target="_blank" rel="noopener">All guides</a></li>
@@ -683,7 +1519,7 @@ h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.02
       </div>
 
       <div class="f-col">
-        <h4>Categories</h4>
+        <h2 class="f-col-title">Categories</h2>
         <ul>
           <li><a href="https://gametova.com/category/arcade" target="_blank" rel="noopener">Arcade &amp; Reflex</a></li>
           <li><a href="https://gametova.com/category/puzzle" target="_blank" rel="noopener">Puzzle &amp; Merge</a></li>
@@ -693,7 +1529,7 @@ h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.02
       </div>
 
       <div class="f-col">
-        <h4>Trust</h4>
+        <h2 class="f-col-title">Trust</h2>
         <ul>
           <li><a href="https://gametova.com/about" target="_blank" rel="noopener">About</a></li>
           <li><a href="https://gametova.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></li>
@@ -714,8 +1550,11 @@ h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.02
 </footer>
 
 <noscript>
-  <div style="position:fixed;inset:auto 0 0 0;z-index:99;background:#C8F135;color:#111315;padding:12px 16px;text-align:center;font:700 14px var(--font-body)">
-    This showcase needs JavaScript to render the card grid. Browse the full site at <a href="https://gametova.com/games" style="text-decoration:underline">gametova.com/games</a>.
+  <div class="wrap" style="padding-bottom:40px">
+    <div style="border:2px solid var(--ink);border-radius:14px;background:var(--volt);color:var(--ink);padding:16px 20px;font:700 14px/1.6 var(--font-body)">
+      JavaScript is disabled, so the interactive filters and card grid are replaced by the plain link lists above. You can also browse the full site at
+      <a href="https://gametova.com/games" style="text-decoration:underline">gametova.com/games</a>.
+    </div>
   </div>
 </noscript>
 
